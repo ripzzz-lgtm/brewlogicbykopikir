@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <!-- Deep Forest Rounded Square Container -->
+  <rect width="128" height="128" rx="32" fill="#122118" />
+  <rect x="3" y="3" width="122" height="122" rx="29" stroke="#C69B62" stroke-opacity="0.45" stroke-width="3" />
+
+  <!-- V60 Geometric Cone -->
+  <path
+    d="M32 36H96L75 76H53L32 36Z"
+    stroke="#C69B62"
+    stroke-width="6"
+    stroke-linejoin="round"
+  />
+
+  <!-- Extraction Flow & Bloom Lines -->
+  <path
+    d="M46 48H82"
+    stroke="#F6F2E9"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-opacity="0.55"
+  />
+  <path
+    d="M52 60H76"
+    stroke="#F6F2E9"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-opacity="0.85"
+  />
+
+  <!-- Dripper Collar Base -->
+  <rect x="44" y="76" width="40" height="7" rx="3.5" fill="#C69B62" />
+
+  <!-- Golden Extraction Droplet -->
+  <path
+    d="M64 90C64 90 54 100.4 54 106C54 111.52 58.48 116 64 116C69.52 116 74 111.52 74 106C74 100.4 64 90 64 90Z"
+    fill="#C69B62"
+  />
+</svg>
