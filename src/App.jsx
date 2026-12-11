@@ -1,3 +1,4 @@
+```react
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   Coffee,
@@ -1766,7 +1767,11 @@ function BrewLogicAIWorkspace({
       question,
     ].join('\n');
 
-    const apiKey = '';
+    const savedUserKey =
+      typeof localStorage !== 'undefined'
+        ? localStorage.getItem('brew_logic_gemini_key_v1') || ''
+        : '';
+    const apiKey = savedUserKey.trim();
     const apiUrl =
       'https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=' +
       apiKey;
@@ -3289,6 +3294,29 @@ export default function App() {
 
   const [confirmDialog, setConfirmDialog] = useState(null);
   const [toastMsg, setToastMsg] = useState('');
+  const [geminiApiKeyInput, setGeminiApiKeyInput] = useState(() => {
+    try {
+      return localStorage.getItem('brew_logic_gemini_key_v1') || '';
+    } catch {
+      return '';
+    }
+  });
+
+  const handleSaveGeminiKey = (e) => {
+    e.preventDefault();
+    try {
+      const cleanKey = geminiApiKeyInput.trim();
+      if (cleanKey) {
+        localStorage.setItem('brew_logic_gemini_key_v1', cleanKey);
+        showToast('Gemini API Key tersimpan! AI siap digunakan.');
+      } else {
+        localStorage.removeItem('brew_logic_gemini_key_v1');
+        showToast('Gemini API Key dihapus.');
+      }
+    } catch {
+      showToast('Gagal menyimpan API Key.');
+    }
+  };
 
   const showToast = (msg) => {
     setToastMsg(msg);
@@ -4306,6 +4334,39 @@ export default function App() {
                 </h1>
               </div>
 
+              <Card className="space-y-4 border-[#C69B62] bg-[#FFFDF9]">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <Badge tone="caramel" className="mb-1.5">
+                      AI Configuration
+                    </Badge>
+                    <h3 className="font-serif text-2xl font-bold text-[#122118]">
+                      Aktivasi Brew Logic AI (Gemini API Key)
+                    </h3>
+                    <p className="text-xs text-[#4A463F] mt-1 leading-relaxed">
+                      Tempel API Key gratis dari Google AI Studio agar asisten kopi dan Live Web
+                      Research aktif di perangkat ini. Key disimpan aman hanya di browser HP Anda.
+                    </p>
+                  </div>
+                  <Badge tone={geminiApiKeyInput.trim() ? 'success' : 'neutral'}>
+                    {geminiApiKeyInput.trim() ? 'Key Terpasang' : 'Belum Diisi'}
+                  </Badge>
+                </div>
+
+                <form onSubmit={handleSaveGeminiKey} className="flex flex-col sm:flex-row gap-2.5">
+                  <input
+                    type="password"
+                    value={geminiApiKeyInput}
+                    onChange={(e) => setGeminiApiKeyInput(e.target.value)}
+                    placeholder="Tempel AIzaSy... di sini"
+                    className="flex-1 min-h-[44px] px-3.5 rounded-[10px] bg-[#F4EFE4] border border-[#B5AB92] text-sm font-mono text-[#122118] focus:bg-[#FFFFFF] focus:border-[#122118]"
+                  />
+                  <Button type="submit" variant="caramel" size="md" icon={CheckCircle2}>
+                    Simpan Key
+                  </Button>
+                </form>
+              </Card>
+
               <Card className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                 <div className="flex items-center gap-4">
                   <BrewLogicLogo size={64} className="shadow-md" />
@@ -4431,3 +4492,4 @@ export default function App() {
     </div>
   );
 }
+```
