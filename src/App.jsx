@@ -1,4 +1,3 @@
-```react
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   Coffee,
@@ -38,35 +37,19 @@ import {
   WifiOff,
 } from 'lucide-react';
 
-/**
- * ============================================================================
- * BREW LOGIC — COMPLETE MVP APPLICATION (PHASES 1 – 5 + BRAND LOGO)
- * ============================================================================
- * - High-Contrast Palette:
- *   Canvas Background: #E8E0D0 (Warm Stone)
- *   Card Surface:      #FFFFFF (Crisp Paper)
- *   Primary Ink:       #122118 (Deep Forest)
- *   Secondary Ink:     #4A463F (Warm Charcoal)
- *   Border:            #C8BFA8 (Defined Stone Border)
- *   Caramel Accent:    #C69B62
- * - Phase 1: Brand Logo SVG, App Shell, V60 Splash, Contextual Home, Beans & Gear CRUD
- * - Phase 2: Multi-Method Calculator & Timestamp-Based Guided Extraction Timer
- * - Phase 3: Tasting Journal, Recipe Duplication & Side-by-Side Brew Comparison
- * - Phase 4: Context-Aware AI Coffee Assistant + Live Google Search Grounding
- * - Phase 5: JSON/CSV Data Export, Offline Status Indicator & SVG Logo Kit
- */
-
 // ----------------------------------------------------------------------------
-// 1. BRAND LOGO SVG COMPONENT & EXPORTABLE MARKUP
+// 1. BRAND LOGO SVG COMPONENT & EXPORTABLE MARKUP (MOBILE COPY-PASTE SAFE)
 // ----------------------------------------------------------------------------
-const BRAND_LOGO_SVG_STRING = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#122118"/>
-  <path d="M16 18H48L37.5 38H26.5L16 18Z" stroke="#C69B62" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M23 24H41" stroke="#F6F2E9" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
-  <path d="M26 30H38" stroke="#F6F2E9" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
-  <rect x="22" y="38" width="20" height="3.5" rx="1.75" fill="#C69B62"/>
-  <path d="M32 45C32 45 27 50.2 27 53C27 55.76 29.24 58 32 58C34.76 58 37 55.76 37 53C37 50.2 32 45 32 45Z" fill="#C69B62"/>
-</svg>`;
+const BRAND_LOGO_SVG_STRING = [
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">',
+  '  <rect width="64" height="64" rx="16" fill="#122118"/>',
+  '  <path d="M16 18H48L37.5 38H26.5L16 18Z" stroke="#C69B62" stroke-width="3" stroke-linejoin="round"/>',
+  '  <path d="M23 24H41" stroke="#F6F2E9" stroke-width="2" stroke-linecap="round" opacity="0.6"/>',
+  '  <path d="M26 30H38" stroke="#F6F2E9" stroke-width="2" stroke-linecap="round" opacity="0.8"/>',
+  '  <rect x="22" y="38" width="20" height="3.5" rx="1.75" fill="#C69B62"/>',
+  '  <path d="M32 45C32 45 27 50.2 27 53C27 55.76 29.24 58 32 58C34.76 58 37 55.76 37 53C37 50.2 32 45 32 45Z" fill="#C69B62"/>',
+  '</svg>',
+].join('\n');
 
 function BrewLogicLogo({ size = 38, className = '' }) {
   return (
@@ -76,24 +59,20 @@ function BrewLogicLogo({ size = 38, className = '' }) {
       viewBox="0 0 64 64"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={`shrink-0 ${className}`}
+      className={'shrink-0 ' + className}
       aria-label="Brew Logic Logo"
     >
       <rect width="64" height="64" rx="16" fill="#122118" />
       <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#C69B62" strokeOpacity="0.45" strokeWidth="1.5" />
-      {/* V60 Geometric Cone */}
       <path
         d="M16 18H48L37.5 38H26.5L16 18Z"
         stroke="#C69B62"
         strokeWidth="3"
         strokeLinejoin="round"
       />
-      {/* Extraction Flow Lines */}
       <path d="M23 24H41" stroke="#F6F2E9" strokeWidth="2" strokeLinecap="round" strokeOpacity="0.55" />
       <path d="M26 30H38" stroke="#F6F2E9" strokeWidth="2" strokeLinecap="round" strokeOpacity="0.85" />
-      {/* Dripper Base */}
       <rect x="22" y="38" width="20" height="3.5" rx="1.75" fill="#C69B62" />
-      {/* Golden Extraction Droplet */}
       <path
         d="M32 45C32 45 27 50.2 27 53C27 55.76 29.24 58 32 58C34.76 58 37 55.76 37 53C37 50.2 32 45 32 45Z"
         fill="#C69B62"
@@ -443,12 +422,19 @@ function Card({ children, className = '', variant = 'paper', onClick }) {
     cream: 'bg-[#F4EFE4] border border-[#C8BFA8] text-[#122118]',
   };
 
+  const clickableClass = onClick ? 'cursor-pointer hover:border-[#122118] hover:shadow-md' : '';
+
   return (
     <div
       onClick={onClick}
-      className={`rounded-[16px] p-5 transition-all duration-150 ${variants[variant]} ${
-        onClick ? 'cursor-pointer hover:border-[#122118] hover:shadow-md' : ''
-      } ${className}`}
+      className={
+        'rounded-[16px] p-5 transition-all duration-150 ' +
+        variants[variant] +
+        ' ' +
+        clickableClass +
+        ' ' +
+        className
+      }
     >
       {children}
     </div>
@@ -484,7 +470,14 @@ function Button({
       type={type}
       disabled={disabled}
       onClick={onClick}
-      className={`inline-flex items-center justify-center gap-2 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#C69B62] focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed ${variants[variant]} ${sizes[size]} ${className}`}
+      className={
+        'inline-flex items-center justify-center gap-2 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#C69B62] focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed ' +
+        variants[variant] +
+        ' ' +
+        sizes[size] +
+        ' ' +
+        className
+      }
     >
       {Icon && <Icon className="w-4 h-4 shrink-0" />}
       <span>{children}</span>
@@ -504,7 +497,12 @@ function Badge({ children, tone = 'neutral', className = '' }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-semibold rounded-full border ${tones[tone]} ${className}`}
+      className={
+        'inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-semibold rounded-full border ' +
+        tones[tone] +
+        ' ' +
+        className
+      }
     >
       {children}
     </span>
@@ -544,7 +542,7 @@ function NumberStepper({ label, value, onChange, unit, step = 1, min = 0, max = 
         <button
           type="button"
           onClick={() => adjust(-step)}
-          aria-label={`Kurangi ${label}`}
+          aria-label={'Kurangi ' + label}
           className="w-10 h-10 rounded-[8px] flex items-center justify-center text-lg font-bold text-[#122118] hover:bg-[#E8E0D0] active:scale-95"
         >
           −
@@ -567,7 +565,7 @@ function NumberStepper({ label, value, onChange, unit, step = 1, min = 0, max = 
         <button
           type="button"
           onClick={() => adjust(step)}
-          aria-label={`Tambah ${label}`}
+          aria-label={'Tambah ' + label}
           className="w-10 h-10 rounded-[8px] flex items-center justify-center text-lg font-bold text-[#122118] hover:bg-[#E8E0D0] active:scale-95"
         >
           +
@@ -582,10 +580,12 @@ function formatSeconds(totalSec) {
   const hrs = Math.floor(safe / 3600);
   const mins = Math.floor((safe % 3600) / 60);
   const secs = safe % 60;
+  const mm = String(mins).padStart(2, '0');
+  const ss = String(secs).padStart(2, '0');
   if (hrs > 0) {
-    return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    return String(hrs).padStart(2, '0') + ':' + mm + ':' + ss;
   }
-  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  return mm + ':' + ss;
 }
 
 // ----------------------------------------------------------------------------
@@ -673,7 +673,7 @@ function V60SplashOverlay({ onComplete }) {
       <div className="w-56 h-2 bg-[#C8BFA8] rounded-full overflow-hidden mb-5">
         <div
           className="h-full bg-[#122118] transition-all duration-100 rounded-full"
-          style={{ width: `${progress}%` }}
+          style={{ width: progress + '%' }}
         />
       </div>
 
@@ -722,7 +722,7 @@ function BeanFormModal({ initialBean, onSave, onClose }) {
 
     onSave({
       ...initialBean,
-      id: initialBean?.id || `bean-${Date.now()}`,
+      id: initialBean?.id || 'bean-' + Date.now(),
       name: form.name.trim(),
       roaster: form.roaster.trim(),
       origin_country: form.origin_country.trim(),
@@ -949,7 +949,7 @@ function EquipmentFormModal({ initialGear, onSave, onClose }) {
     }
     onSave({
       ...initialGear,
-      id: initialGear?.id || `eq-${Date.now()}`,
+      id: initialGear?.id || 'eq-' + Date.now(),
       name: form.name.trim(),
       category: form.category,
       brand: form.brand.trim(),
@@ -1036,16 +1036,15 @@ function EquipmentFormModal({ initialGear, onSave, onClose }) {
             <div className="flex flex-wrap gap-2">
               {BREW_METHODS.map((m) => {
                 const active = form.compatible_methods.includes(m.value);
+                const btnClass = active
+                  ? 'bg-[#122118] text-[#FFFFFF] border-[#122118]'
+                  : 'bg-[#F4EFE4] text-[#3D2B21] border-[#B5AB92] hover:border-[#122118]';
                 return (
                   <button
                     key={m.value}
                     type="button"
                     onClick={() => toggleMethod(m.value)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
-                      active
-                        ? 'bg-[#122118] text-[#FFFFFF] border-[#122118]'
-                        : 'bg-[#F4EFE4] text-[#3D2B21] border-[#B5AB92] hover:border-[#122118]'
-                    }`}
+                    className={'px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ' + btnClass}
                   >
                     {m.label}
                   </button>
@@ -1153,35 +1152,34 @@ function TastingNoteModal({ session, onSaveNote, onClose }) {
         </div>
 
         <form onSubmit={handleSubmit} className="p-6 space-y-5">
-          {/* Overall Rating */}
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-[#3D2B21] mb-2">
               Penilaian Keseluruhan (1 – 5 Bintang)
             </label>
             <div className="flex gap-2">
-              {[1, 2, 3, 4, 5].map((star) => (
-                <button
-                  key={star}
-                  type="button"
-                  onClick={() => setRating(star)}
-                  className={`flex-1 py-2.5 rounded-[12px] border font-bold text-sm flex items-center justify-center gap-1 transition-all ${
-                    rating >= star
-                      ? 'bg-[#F3E2C7] border-[#C69B62] text-[#122118]'
-                      : 'bg-[#F4EFE4] border-[#C8BFA8] text-[#4A463F]'
-                  }`}
-                >
-                  <Star
-                    className={`w-4 h-4 ${
-                      rating >= star ? 'fill-[#C69B62] text-[#C69B62]' : 'text-[#6E6A61]'
-                    }`}
-                  />
-                  {star}
-                </button>
-              ))}
+              {[1, 2, 3, 4, 5].map((star) => {
+                const isSelected = rating >= star;
+                const btnStyle = isSelected
+                  ? 'bg-[#F3E2C7] border-[#C69B62] text-[#122118]'
+                  : 'bg-[#F4EFE4] border-[#C8BFA8] text-[#4A463F]';
+                const iconStyle = isSelected
+                  ? 'fill-[#C69B62] text-[#C69B62]'
+                  : 'text-[#6E6A61]';
+                return (
+                  <button
+                    key={star}
+                    type="button"
+                    onClick={() => setRating(star)}
+                    className={'flex-1 py-2.5 rounded-[12px] border font-bold text-sm flex items-center justify-center gap-1 transition-all ' + btnStyle}
+                  >
+                    <Star className={'w-4 h-4 ' + iconStyle} />
+                    {star}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Quick Sensory Tags */}
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-[#3D2B21] mb-2">
               Quick Sensory Tags
@@ -1189,16 +1187,15 @@ function TastingNoteModal({ session, onSaveNote, onClose }) {
             <div className="flex flex-wrap gap-2">
               {SENSORY_QUICK_TAGS.map((tag) => {
                 const active = tags.includes(tag);
+                const tagStyle = active
+                  ? 'bg-[#122118] text-[#FFFFFF] border-[#122118]'
+                  : 'bg-[#F4EFE4] text-[#3D2B21] border-[#B5AB92] hover:border-[#122118]';
                 return (
                   <button
                     key={tag}
                     type="button"
                     onClick={() => toggleTag(tag)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
-                      active
-                        ? 'bg-[#122118] text-[#FFFFFF] border-[#122118]'
-                        : 'bg-[#F4EFE4] text-[#3D2B21] border-[#B5AB92] hover:border-[#122118]'
-                    }`}
+                    className={'px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ' + tagStyle}
                   >
                     {tag}
                   </button>
@@ -1207,7 +1204,6 @@ function TastingNoteModal({ session, onSaveNote, onClose }) {
             </div>
           </div>
 
-          {/* Optional Sensory Scales */}
           <div className="p-4 rounded-[14px] bg-[#F4EFE4] border border-[#C8BFA8] space-y-3">
             <p className="text-xs font-bold uppercase tracking-wider text-[#3D2B21]">
               Profil Sensori (Skala 1–10)
@@ -1239,7 +1235,6 @@ function TastingNoteModal({ session, onSaveNote, onClose }) {
             </div>
           </div>
 
-          {/* Structured Iteration Notes */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-[#3D2B21] mb-1">
@@ -1302,12 +1297,11 @@ function JournalWorkspace({
   onDuplicateRecipeToBrew,
   onGoBrew,
 }) {
-  const [journalTab, setJournalTab] = useState('history'); // 'history' | 'compare'
+  const [journalTab, setJournalTab] = useState('history');
   const [filterBeanId, setFilterBeanId] = useState('all');
   const [filterMethod, setFilterMethod] = useState('all');
   const [editingNoteSession, setEditingNoteSession] = useState(null);
 
-  // Comparison state
   const [compareLeftId, setCompareLeftId] = useState(sessions[0]?.id || '');
   const [compareRightId, setCompareRightId] = useState(sessions[1]?.id || sessions[0]?.id || '');
 
@@ -1351,22 +1345,24 @@ function JournalWorkspace({
         <div className="flex bg-[#FFFFFF] p-1 rounded-[12px] border border-[#C8BFA8] self-start">
           <button
             onClick={() => setJournalTab('history')}
-            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-[9px] text-xs font-bold transition-colors ${
-              journalTab === 'history'
+            className={
+              'flex items-center gap-1.5 px-3.5 py-2 rounded-[9px] text-xs font-bold transition-colors ' +
+              (journalTab === 'history'
                 ? 'bg-[#122118] text-[#FFFFFF]'
-                : 'text-[#3D2B21] hover:bg-[#F4EFE4]'
-            }`}
+                : 'text-[#3D2B21] hover:bg-[#F4EFE4]')
+            }
           >
             <BookOpen className="w-3.5 h-3.5" />
             Riwayat ({sessions.length})
           </button>
           <button
             onClick={() => setJournalTab('compare')}
-            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-[9px] text-xs font-bold transition-colors ${
-              journalTab === 'compare'
+            className={
+              'flex items-center gap-1.5 px-3.5 py-2 rounded-[9px] text-xs font-bold transition-colors ' +
+              (journalTab === 'compare'
                 ? 'bg-[#122118] text-[#FFFFFF]'
-                : 'text-[#3D2B21] hover:bg-[#F4EFE4]'
-            }`}
+                : 'text-[#3D2B21] hover:bg-[#F4EFE4]')
+            }
           >
             <GitCompare className="w-3.5 h-3.5" />
             Bandingkan Seduhan
@@ -1374,7 +1370,6 @@ function JournalWorkspace({
         </div>
       </div>
 
-      {/* TAB 1: HISTORY & TASTING NOTES */}
       {journalTab === 'history' && (
         <>
           <Card className="p-4 flex flex-col sm:flex-row gap-3">
@@ -1516,7 +1511,6 @@ function JournalWorkspace({
         </>
       )}
 
-      {/* TAB 2: SIDE-BY-SIDE BREW COMPARISON */}
       {journalTab === 'compare' && (
         <div className="space-y-5">
           {sessions.length < 2 ? (
@@ -1598,13 +1592,13 @@ function JournalWorkspace({
                         },
                         {
                           label: 'Dose & Air/Yield',
-                          a: `${leftSession.recipe.dose_g}g → ${leftSession.recipe.water_g}g (1:${leftSession.recipe.ratio})`,
-                          b: `${rightSession.recipe.dose_g}g → ${rightSession.recipe.water_g}g (1:${rightSession.recipe.ratio})`,
+                          a: leftSession.recipe.dose_g + 'g → ' + leftSession.recipe.water_g + 'g (1:' + leftSession.recipe.ratio + ')',
+                          b: rightSession.recipe.dose_g + 'g → ' + rightSession.recipe.water_g + 'g (1:' + rightSession.recipe.ratio + ')',
                         },
                         {
                           label: 'Suhu Air',
-                          a: `${leftSession.recipe.temperature_c}°C`,
-                          b: `${rightSession.recipe.temperature_c}°C`,
+                          a: leftSession.recipe.temperature_c + '°C',
+                          b: rightSession.recipe.temperature_c + '°C',
                         },
                         {
                           label: 'Catatan Gilingan',
@@ -1619,10 +1613,10 @@ function JournalWorkspace({
                         {
                           label: 'Rating Rasa',
                           a: leftSession.tasting_note
-                            ? `${leftSession.tasting_note.overall_rating}/5 ★`
+                            ? leftSession.tasting_note.overall_rating + '/5 ★'
                             : 'Belum dinilai',
                           b: rightSession.tasting_note
-                            ? `${rightSession.tasting_note.overall_rating}/5 ★`
+                            ? rightSession.tasting_note.overall_rating + '/5 ★'
                             : 'Belum dinilai',
                         },
                         {
@@ -1693,95 +1687,89 @@ function BrewLogicAIWorkspace({
     setErrorMsg('');
 
     const beanContext = selectedBean
-      ? `Bean: ${selectedBean.name}, Roaster: ${selectedBean.roaster}, Origin: ${
-          selectedBean.origin_country || 'Unknown'
-        }, Process: ${selectedBean.process || 'Unknown'}, Roast Level: ${
-          selectedBean.roast_level
-        }, Roast Date: ${selectedBean.roast_date || 'Unknown'}, Roaster Notes: ${
-          selectedBean.roaster_tasting_notes?.join(', ') || 'None'
-        }, Brewer Notes: ${selectedBean.user_tasting_notes || 'None'}.`
+      ? 'Bean: ' +
+        selectedBean.name +
+        ', Roaster: ' +
+        selectedBean.roaster +
+        ', Origin: ' +
+        (selectedBean.origin_country || 'Unknown') +
+        ', Process: ' +
+        (selectedBean.process || 'Unknown') +
+        ', Roast Level: ' +
+        selectedBean.roast_level +
+        ', Roast Date: ' +
+        (selectedBean.roast_date || 'Unknown') +
+        ', Roaster Notes: ' +
+        (selectedBean.roaster_tasting_notes?.join(', ') || 'None') +
+        ', Brewer Notes: ' +
+        (selectedBean.user_tasting_notes || 'None') +
+        '.'
       : 'Bean: Tidak dipilih (user ingin menyeduh tanpa inventaris spesifik).';
 
     const gearContext =
       equipment.length > 0
         ? equipment
             .filter((g) => g.status === 'active')
-            .map((g) => `${g.name} (${g.category}${g.notes ? ` - ${g.notes}` : ''})`)
+            .map((g) => g.name + ' (' + g.category + (g.notes ? ' - ' + g.notes : '') + ')')
             .join('; ')
         : 'Tidak ada data peralatan tersimpan.';
 
     const historyContext =
       relevantSessions.length > 0
         ? relevantSessions
-            .map(
-              (s) =>
-                `Past brew (${s.recipe.method}): ${s.recipe.dose_g}g/${s.recipe.water_g}g, Temp ${
-                  s.recipe.temperature_c
-                }°C, Grind: ${s.recipe.grind_note}. Result: ${
-                  s.tasting_note
-                    ? `Rating ${s.tasting_note.overall_rating}/5, Tags: ${s.tasting_note.tags.join(
-                        ', '
-                      )}, Note: ${s.tasting_note.what_did_not_work || s.tasting_note.what_worked}`
-                    : 'No tasting note'
-                }`
-            )
+            .map((s) => {
+              const resultPart = s.tasting_note
+                ? 'Rating ' +
+                  s.tasting_note.overall_rating +
+                  '/5, Tags: ' +
+                  s.tasting_note.tags.join(', ') +
+                  ', Note: ' +
+                  (s.tasting_note.what_did_not_work || s.tasting_note.what_worked)
+                : 'No tasting note';
+              return (
+                'Past brew (' +
+                s.recipe.method +
+                '): ' +
+                s.recipe.dose_g +
+                'g/' +
+                s.recipe.water_g +
+                'g, Temp ' +
+                s.recipe.temperature_c +
+                'C, Grind: ' +
+                s.recipe.grind_note +
+                '. Result: ' +
+                resultPart
+              );
+            })
             .join(' | ')
         : 'Belum ada riwayat seduhan untuk biji ini.';
 
-    const systemInstruction = `Kamu adalah Brew Logic, asisten spesialis kopi rumahan (specialty coffee companion).
-ATURAN KETAT (SPEC.md §8.6):
-1. Gunakan konteks biji kopi, peralatan, dan riwayat seduh pengguna di bawah ini. Jangan pernah mengarang roast date, origin, atau model alat yang tidak ada di konteks.
-2. Jangan pernah mengklaim persentase extraction yield (EY) atau TDS tanpa alat ukur refraktometer.
-3. Jangan menyamakan klik antar-merek grinder.
-4. Sajikan resep sebagai titik awal yang dapat diuji (starting point), dalam bahasa Indonesia yang hangat dan teknis.
-5. Output WAJIB berupa JSON valid murni (tanpa markdown backticks) dengan struktur tepat seperti ini:
-{
-  "summary": "Ringkasan rekomendasi singkat",
-  "method": "v60 | espresso | cold_brew | french_press | aeropress",
-  "intended_profile": ["tag1", "tag2"],
-  "reasoning": ["Alasan teknis 1", "Alasan teknis 2"],
-  "recipe": {
-    "name": "Nama Resep Rekomendasi",
-    "coffee_dose_g": 15,
-    "water_g": 225,
-    "ratio": 15,
-    "temperature_c": 93,
-    "grind_guidance": "Panduan gilingan sesuai grinder user",
-    "stages": [
-      {
-        "name": "Bloom",
-        "duration_s": 45,
-        "target_water_g": 45,
-        "instruction": "Instruksi singkat"
-      }
-    ]
-  },
-  "adjustments": [
-    {
-      "symptom": "Jika terasa terlalu asam / tipis",
-      "try": "Langkah penyesuaian",
-      "reason": "Alasan singkat"
-    },
-    {
-      "symptom": "Jika terasa terlalu pahit / sepat",
-      "try": "Langkah penyesuaian",
-      "reason": "Alasan singkat"
-    }
-  ],
-  "assumptions": ["Asumsi atas data yang belum diisi"]
-}`;
+    const systemInstruction = [
+      'Kamu adalah Brew Logic, asisten spesialis kopi rumahan (specialty coffee companion).',
+      'ATURAN KETAT:',
+      '1. Gunakan konteks biji kopi, peralatan, dan riwayat seduh pengguna. Jangan mengarang roast date, origin, atau model alat yang tidak ada di konteks.',
+      '2. Jangan mengklaim persentase extraction yield (EY) atau TDS tanpa alat ukur refraktometer.',
+      '3. Jangan menyamakan klik antar-merek grinder.',
+      '4. Sajikan resep sebagai titik awal yang dapat diuji (starting point), dalam bahasa Indonesia yang hangat dan teknis.',
+      '5. Output WAJIB berupa JSON valid murni dengan struktur tepat seperti ini:',
+      '{"summary":"Ringkasan singkat","method":"v60","intended_profile":["tag1","tag2"],"reasoning":["Alasan 1"],"recipe":{"name":"Nama Resep","coffee_dose_g":15,"water_g":225,"ratio":15,"temperature_c":93,"grind_guidance":"Panduan gilingan","stages":[{"name":"Bloom","duration_s":45,"target_water_g":45,"instruction":"Instruksi"}]},"adjustments":[{"symptom":"Jika terasa asam","try":"Langkah","reason":"Alasan"}],"assumptions":["Asumsi"]}',
+    ].join('\n');
 
-    const userPrompt = `KONTEKS PENGGUNA:
-- ${beanContext}
-- Peralatan Dimiliki: ${gearContext}
-- Riwayat Eksperimen: ${historyContext}
-- Metode Target: ${targetMethod}
-
-PERTANYAAN USER:
-${question}`;
+    const userPrompt = [
+      'KONTEKS PENGGUNA:',
+      '- ' + beanContext,
+      '- Peralatan Dimiliki: ' + gearContext,
+      '- Riwayat Eksperimen: ' + historyContext,
+      '- Metode Target: ' + targetMethod,
+      '',
+      'PERTANYAAN USER:',
+      question,
+    ].join('\n');
 
     const apiKey = '';
-    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+    const apiUrl =
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=' +
+      apiKey;
 
     const payload = {
       contents: [{ parts: [{ text: userPrompt }] }],
@@ -1797,14 +1785,13 @@ ${question}`;
       });
 
       if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
+        throw new Error('HTTP ' + response.status);
       }
 
       const data = await response.json();
       const candidate = data?.candidates?.[0];
       const rawText = candidate?.content?.parts?.[0]?.text || '';
 
-      // Extract grounded web sources if available
       const attributions = candidate?.groundingMetadata?.groundingAttributions || [];
       const webSources = attributions
         .map((a) => ({
@@ -1813,11 +1800,12 @@ ${question}`;
         }))
         .filter((s) => s.url);
 
-      // Clean potential markdown fences and parse JSON
+      const tripleTicks = String.fromCharCode(96).repeat(3);
       const cleanedJson = rawText
-        .replace(/^```json\s*/i, '')
-        .replace(/^```\s*/i, '')
-        .replace(/```\s*$/i, '')
+        .split(tripleTicks + 'json')
+        .join('')
+        .split(tripleTicks)
+        .join('')
         .trim();
 
       const parsed = JSON.parse(cleanedJson);
@@ -1828,7 +1816,7 @@ ${question}`;
       });
     } catch {
       setErrorMsg(
-        'Layanan AI sedang tidak dapat dihubungi atau respons tidak valid. Anda tetap dapat menggunakan Kalkulator Manual secara penuh.'
+        'Layanan AI sedang tidak dapat dihubungi atau API Key belum diisi. Anda tetap dapat menggunakan Kalkulator Manual secara penuh.'
       );
     } finally {
       setLoading(false);
@@ -1841,15 +1829,15 @@ ${question}`;
     const chosenMethod = validMethods.includes(aiResult.method) ? aiResult.method : targetMethod;
 
     const mappedStages = (aiResult.recipe.stages || []).map((st, idx) => ({
-      id: `ai-st-${Date.now()}-${idx}`,
-      name: st.name || `Stage ${idx + 1}`,
+      id: 'ai-st-' + Date.now() + '-' + idx,
+      name: st.name || 'Stage ' + (idx + 1),
       duration_s: Number(st.duration_s) || 30,
       target_water_g: Number(st.target_water_g) || Number(aiResult.recipe.water_g) || 225,
       instruction: st.instruction || 'Tuang merata.',
     }));
 
     onApplyAIRecipeToBrew({
-      id: `rec-ai-${Date.now()}`,
+      id: 'rec-ai-' + Date.now(),
       bean_id: selectedBean?.id || null,
       bean_name: selectedBean?.name || 'Rekomendasi AI',
       name: aiResult.recipe.name || 'Brew Logic AI Recipe',
@@ -1879,7 +1867,6 @@ ${question}`;
         </p>
       </div>
 
-      {/* Context & Prompt Form */}
       <Card className="space-y-4">
         <form onSubmit={handleAskBrewLogic} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1919,12 +1906,9 @@ ${question}`;
             </div>
           </div>
 
-          {/* Active Context Summary Pills */}
           <div className="flex flex-wrap items-center gap-2 p-3 rounded-[10px] bg-[#F4EFE4] border border-[#DCD3C0] text-xs">
             <span className="font-bold text-[#3D2B21]">Konteks Aktif:</span>
-            <Badge tone="sage">
-              {selectedBean ? selectedBean.name : 'Tanpa Biji'}
-            </Badge>
+            <Badge tone="sage">{selectedBean ? selectedBean.name : 'Tanpa Biji'}</Badge>
             <Badge tone="neutral">{equipment.filter((e) => e.status === 'active').length} Alat</Badge>
             <Badge tone="neutral">{relevantSessions.length} Riwayat Terkait</Badge>
           </div>
@@ -1963,7 +1947,6 @@ ${question}`;
         </form>
       </Card>
 
-      {/* Error State with Manual Fallback (SPEC.md §14) */}
       {errorMsg && (
         <Card className="border-[#B94A43] bg-[#F9E1DF]/50 space-y-3">
           <div className="flex items-start gap-2.5 text-[#8F2D27]">
@@ -1979,7 +1962,6 @@ ${question}`;
         </Card>
       )}
 
-      {/* Structured AI Recommendation Result */}
       {aiResult && (
         <div className="space-y-5">
           <Card variant="forest" className="p-6 space-y-4">
@@ -2015,7 +1997,6 @@ ${question}`;
               </div>
             )}
 
-            {/* Recipe Metrics Strip */}
             {aiResult.recipe && (
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-[14px] bg-[#0B150F] border border-[#243B2E]">
                 <div>
@@ -2046,7 +2027,6 @@ ${question}`;
             )}
           </Card>
 
-          {/* Reasoning & Stages */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <Card className="space-y-3">
               <h3 className="font-serif text-xl font-bold text-[#122118]">
@@ -2100,7 +2080,6 @@ ${question}`;
             </Card>
           </div>
 
-          {/* Adjustment Guide */}
           {aiResult.adjustments?.length > 0 && (
             <Card className="space-y-3">
               <h3 className="font-serif text-xl font-bold text-[#122118]">
@@ -2121,7 +2100,6 @@ ${question}`;
             </Card>
           )}
 
-          {/* Web Citations (SPEC.md §8.6) */}
           {aiResult.searchedWeb && (
             <Card className="space-y-2">
               <h3 className="text-xs font-bold uppercase tracking-wider text-[#3D2B21] flex items-center gap-1.5">
@@ -2145,7 +2123,7 @@ ${question}`;
               ) : (
                 <p className="text-xs text-[#4A463F]">
                   Rekomendasi disusun berdasarkan prinsip ekstraksi kopi dan konteks inventaris
-                  Anda (tidak ada tautan eksternal tambahan yang dikembalikan).
+                  Anda.
                 </p>
               )}
             </Card>
@@ -2186,7 +2164,6 @@ function BrewWorkspace({
   );
   const [stages, setStages] = useState(DEFAULT_RECIPES_BY_METHOD.v60.stages);
 
-  // Load duplicated recipe or AI recipe if sent from Journal / Brew Logic
   useEffect(() => {
     if (!incomingRecipe) return;
     setMethod(incomingRecipe.method || 'v60');
@@ -2202,7 +2179,6 @@ function BrewWorkspace({
     clearIncomingRecipe();
   }, [incomingRecipe, clearIncomingRecipe, setSelectedBeanId]);
 
-  // Timestamp-based Timer State
   const [timerSession, setTimerSession] = useState(() => {
     try {
       const saved = localStorage.getItem('brew_logic_active_timer_v1');
@@ -2311,8 +2287,8 @@ function BrewWorkspace({
     setStages((prev) => [
       ...prev,
       {
-        id: `st-${Date.now()}`,
-        name: `Pour ${prev.length + 1}`,
+        id: 'st-' + Date.now(),
+        name: 'Pour ' + (prev.length + 1),
         duration_s: 30,
         target_water_g: lastStage ? lastStage.target_water_g : Math.round(waterG),
         instruction: 'Tuang perlahan dan merata.',
@@ -2338,10 +2314,10 @@ function BrewWorkspace({
   const totalRecipeSeconds = stages.reduce((acc, s) => acc + Number(s.duration_s || 0), 0);
 
   const buildCurrentRecipe = (provenance = 'app-calculated') => ({
-    id: `rec-${Date.now()}`,
+    id: 'rec-' + Date.now(),
     bean_id: selectedBean?.id || null,
     bean_name: selectedBean?.name || 'Tanpa Inventaris',
-    name: recipeName.trim() || `${method.toUpperCase()} Recipe`,
+    name: recipeName.trim() || method.toUpperCase() + ' Recipe',
     method,
     provenance,
     dose_g: doseG,
@@ -2358,7 +2334,7 @@ function BrewWorkspace({
   const handleSaveCurrentRecipe = () => {
     const rec = buildCurrentRecipe('user-created');
     onSaveRecipe(rec);
-    showToast(`Resep "${rec.name}" disimpan!`);
+    showToast('Resep "' + rec.name + '" disimpan!');
   };
 
   const handleLoadRecipe = (rec) => {
@@ -2373,14 +2349,14 @@ function BrewWorkspace({
     if (rec.bean_id) setSelectedBeanId(rec.bean_id);
     if (rec.equipment_ids) setSelectedGearIds(rec.equipment_ids);
     setBrewTab('calculator');
-    showToast(`Resep "${rec.name}" dimuat ke kalkulator.`);
+    showToast('Resep "' + rec.name + '" dimuat ke kalkulator.');
   };
 
   const handleStartGuidedBrew = () => {
     const snapshot = buildCurrentRecipe('app-calculated');
     const now = Date.now();
     setTimerSession({
-      sessionId: `sess-${now}`,
+      sessionId: 'sess-' + now,
       recipe: snapshot,
       status: 'running',
       startedAt: now,
@@ -2484,6 +2460,11 @@ function BrewWorkspace({
     setBrewTab('calculator');
   };
 
+  const timerProgressPct = Math.min(
+    100,
+    (elapsedSeconds / Math.max(1, activeTotalSeconds)) * 100
+  );
+
   return (
     <div className="space-y-6">
       {timerSession && brewTab !== 'timer' && (
@@ -2527,7 +2508,7 @@ function BrewWorkspace({
           {[
             { id: 'calculator', label: 'Kalkulator', icon: Sliders },
             { id: 'timer', label: 'Guided Timer', icon: Timer },
-            { id: 'saved', label: `Resep (${savedRecipes.length})`, icon: Bookmark },
+            { id: 'saved', label: 'Resep (' + savedRecipes.length + ')', icon: Bookmark },
           ].map((t) => {
             const Icon = t.icon;
             const active = brewTab === t.id;
@@ -2535,11 +2516,12 @@ function BrewWorkspace({
               <button
                 key={t.id}
                 onClick={() => setBrewTab(t.id)}
-                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-[9px] text-xs font-bold transition-colors ${
-                  active
+                className={
+                  'flex items-center gap-1.5 px-3.5 py-2 rounded-[9px] text-xs font-bold transition-colors ' +
+                  (active
                     ? 'bg-[#122118] text-[#FFFFFF]'
-                    : 'text-[#3D2B21] hover:bg-[#F4EFE4]'
-                }`}
+                    : 'text-[#3D2B21] hover:bg-[#F4EFE4]')
+                }
               >
                 <Icon className="w-3.5 h-3.5" />
                 {t.label}
@@ -2549,7 +2531,6 @@ function BrewWorkspace({
         </div>
       </div>
 
-      {/* SUB-TAB 1: CALCULATOR & RECIPE EDITOR */}
       {brewTab === 'calculator' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-5">
@@ -2565,11 +2546,12 @@ function BrewWorkspace({
                       key={m.value}
                       type="button"
                       onClick={() => handleSelectMethod(m.value)}
-                      className={`px-4 py-2.5 rounded-[12px] text-xs sm:text-sm font-bold border transition-all ${
-                        selected
+                      className={
+                        'px-4 py-2.5 rounded-[12px] text-xs sm:text-sm font-bold border transition-all ' +
+                        (selected
                           ? 'bg-[#122118] text-[#FFFFFF] border-[#122118] shadow-sm'
-                          : 'bg-[#F4EFE4] text-[#122118] border-[#B5AB92] hover:border-[#122118]'
-                      }`}
+                          : 'bg-[#F4EFE4] text-[#122118] border-[#B5AB92] hover:border-[#122118]')
+                      }
                     >
                       {m.label}
                     </button>
@@ -2594,7 +2576,7 @@ function BrewWorkspace({
                       .filter((b) => b.status === 'active')
                       .map((b) => (
                         <option key={b.id} value={b.id}>
-                          {b.name} ({b.roaster}) {b.remaining_g !== null ? `- ${b.remaining_g}g` : ''}
+                          {b.name} ({b.roaster}) {b.remaining_g !== null ? '- ' + b.remaining_g + 'g' : ''}
                         </option>
                       ))}
                   </select>
@@ -2627,11 +2609,12 @@ function BrewWorkspace({
                           key={g.id}
                           type="button"
                           onClick={() => toggleGearSelection(g.id)}
-                          className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
-                            active
+                          className={
+                            'px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ' +
+                            (active
                               ? 'bg-[#DDE6D8] text-[#122118] border-[#4E8063]'
-                              : 'bg-[#F4EFE4] text-[#4A463F] border-[#C8BFA8]'
-                          }`}
+                              : 'bg-[#F4EFE4] text-[#4A463F] border-[#C8BFA8]')
+                          }
                         >
                           {active ? '✓ ' : '+ '}
                           {g.name}
@@ -2670,11 +2653,12 @@ function BrewWorkspace({
                         setColdBrewMode('ready_to_drink');
                         handleRatioChange(12);
                       }}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold border ${
-                        coldBrewMode === 'ready_to_drink'
+                      className={
+                        'px-3 py-1.5 rounded-lg text-xs font-bold border ' +
+                        (coldBrewMode === 'ready_to_drink'
                           ? 'bg-[#122118] text-white border-[#122118]'
-                          : 'bg-white text-[#122118] border-[#B5AB92]'
-                      }`}
+                          : 'bg-white text-[#122118] border-[#B5AB92]')
+                      }
                     >
                       Ready-to-Drink (1:12)
                     </button>
@@ -2684,11 +2668,12 @@ function BrewWorkspace({
                         setColdBrewMode('concentrate');
                         handleRatioChange(6);
                       }}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold border ${
-                        coldBrewMode === 'concentrate'
+                      className={
+                        'px-3 py-1.5 rounded-lg text-xs font-bold border ' +
+                        (coldBrewMode === 'concentrate'
                           ? 'bg-[#122118] text-white border-[#122118]'
-                          : 'bg-white text-[#122118] border-[#B5AB92]'
-                      }`}
+                          : 'bg-white text-[#122118] border-[#B5AB92]')
+                      }
                     >
                       Concentrate (1:6)
                     </button>
@@ -2887,7 +2872,7 @@ function BrewWorkspace({
                 <h3 className="font-serif text-2xl font-bold text-[#FFFFFF]">{recipeName}</h3>
                 <p className="text-xs text-[#C8D4C2] mt-0.5">
                   {selectedBean
-                    ? `${selectedBean.name} (${selectedBean.roaster})`
+                    ? selectedBean.name + ' (' + selectedBean.roaster + ')'
                     : 'Mode Seduh Bebas'}
                 </p>
               </div>
@@ -2918,7 +2903,7 @@ function BrewWorkspace({
               </div>
 
               <p className="text-[11px] text-[#C8D4C2] leading-relaxed">
-                Catatan: Resep ini adalah titik awal terukur (*starting point*). Hasil ekstraksi
+                Catatan: Resep ini adalah titik awal terukur (starting point). Hasil ekstraksi
                 aktual dipengaruhi gilingan, kesegaran sangrai, dan komposisi air.
               </p>
 
@@ -2947,7 +2932,6 @@ function BrewWorkspace({
         </div>
       )}
 
-      {/* SUB-TAB 2: GUIDED EXTRACTION TIMER */}
       {brewTab === 'timer' && (
         <div className="max-w-2xl mx-auto space-y-5">
           {confirmResetOpen && (
@@ -3006,11 +2990,12 @@ function BrewWorkspace({
                     <button
                       type="button"
                       onClick={() => setSoundEnabled((s) => !s)}
-                      className={`px-3 py-1.5 rounded-lg border text-xs font-semibold ${
-                        soundEnabled
+                      className={
+                        'px-3 py-1.5 rounded-lg border text-xs font-semibold ' +
+                        (soundEnabled
                           ? 'bg-[#C69B62] text-[#102018] border-[#C69B62]'
-                          : 'bg-[#0B150F] text-[#C8D4C2] border-[#243B2E]'
-                      }`}
+                          : 'bg-[#0B150F] text-[#C8D4C2] border-[#243B2E]')
+                      }
                     >
                       Getar: {soundEnabled ? 'ON' : 'OFF'}
                     </button>
@@ -3036,12 +3021,7 @@ function BrewWorkspace({
                   <div className="w-full h-2.5 bg-[#1E3527] rounded-full overflow-hidden">
                     <div
                       className="h-full bg-[#C69B62] transition-all duration-300 rounded-full"
-                      style={{
-                        width: `${Math.min(
-                          100,
-                          (elapsedSeconds / Math.max(1, activeTotalSeconds)) * 100
-                        )}%`,
-                      }}
+                      style={{ width: timerProgressPct + '%' }}
                     />
                   </div>
                 </div>
@@ -3124,16 +3104,15 @@ function BrewWorkspace({
                   {stageTimeline.map((st) => {
                     const isDone = elapsedSeconds >= st.endSec;
                     const isCurrent = currentStageObj?.id === st.id;
+                    const rowStyle = isCurrent
+                      ? 'bg-[#F3E2C7]/60 border-[#C69B62] font-semibold'
+                      : isDone
+                      ? 'bg-[#DDE6D8]/50 border-[#9EAE96] text-[#4A463F]'
+                      : 'bg-[#F4EFE4] border-[#DCD3C0]';
                     return (
                       <div
                         key={st.id}
-                        className={`p-3 rounded-[12px] border flex items-center justify-between ${
-                          isCurrent
-                            ? 'bg-[#F3E2C7]/60 border-[#C69B62] font-semibold'
-                            : isDone
-                            ? 'bg-[#DDE6D8]/50 border-[#9EAE96] text-[#4A463F]'
-                            : 'bg-[#F4EFE4] border-[#DCD3C0]'
-                        }`}
+                        className={'p-3 rounded-[12px] border flex items-center justify-between ' + rowStyle}
                       >
                         <div>
                           <p className="text-sm font-bold text-[#122118]">
@@ -3160,7 +3139,6 @@ function BrewWorkspace({
         </div>
       )}
 
-      {/* SUB-TAB 3: SAVED RECIPES */}
       {brewTab === 'saved' && (
         <div className="space-y-4">
           {savedRecipes.length === 0 ? (
@@ -3210,7 +3188,7 @@ function BrewWorkspace({
 // ----------------------------------------------------------------------------
 export default function App() {
   const [showSplash, setShowSplash] = useState(false);
-  const [route, setRoute] = useState('home'); // 'home' | 'beans' | 'equipment' | 'brew' | 'journal' | 'ai' | 'settings'
+  const [route, setRoute] = useState('home');
   const [selectedBeanIdForBrew, setSelectedBeanIdForBrew] = useState('bean-1');
   const [incomingRecipeForBrew, setIncomingRecipeForBrew] = useState(null);
   const [isOnline, setIsOnline] = useState(
@@ -3264,7 +3242,6 @@ export default function App() {
     }
   });
 
-  // Post-timer quick prompt for tasting note
   const [justFinishedSession, setJustFinishedSession] = useState(null);
 
   useEffect(() => {
@@ -3299,7 +3276,6 @@ export default function App() {
     }
   }, [brewSessions]);
 
-  // Beans Filter & Modal States
   const [beanSearch, setBeanSearch] = useState('');
   const [beanRoastFilter, setBeanRoastFilter] = useState('all');
   const [beanStatusFilter, setBeanStatusFilter] = useState('active');
@@ -3307,12 +3283,10 @@ export default function App() {
   const [editingBean, setEditingBean] = useState(null);
   const [selectedBeanDetail, setSelectedBeanDetail] = useState(null);
 
-  // Equipment Filter & Modal States
   const [gearCategoryFilter, setGearCategoryFilter] = useState('all');
   const [gearModalOpen, setGearModalOpen] = useState(false);
   const [editingGear, setEditingGear] = useState(null);
 
-  // Confirmation & Toast States
   const [confirmDialog, setConfirmDialog] = useState(null);
   const [toastMsg, setToastMsg] = useState('');
 
@@ -3322,7 +3296,6 @@ export default function App() {
   };
 
   const activeBeans = useMemo(() => beans.filter((b) => b.status === 'active'), [beans]);
-  const activeGear = useMemo(() => equipment.filter((e) => e.status === 'active'), [equipment]);
   const isNewUser = beans.length === 0 && equipment.length === 0;
 
   const filteredBeans = useMemo(() => {
@@ -3352,7 +3325,7 @@ export default function App() {
     });
     setBeanModalOpen(false);
     setEditingBean(null);
-    showToast(`Biji kopi "${beanData.name}" tersimpan.`);
+    showToast('Biji kopi "' + beanData.name + '" tersimpan.');
   };
 
   const handleAdjustBeanStock = (beanId, deltaG) => {
@@ -3377,12 +3350,13 @@ export default function App() {
           : null
       );
     }
-    showToast(`Stok biji diperbarui (${deltaG > 0 ? `+${deltaG}g` : `${deltaG}g`}).`);
+    const signStr = deltaG > 0 ? '+' + deltaG + 'g' : deltaG + 'g';
+    showToast('Stok biji diperbarui (' + signStr + ').');
   };
 
   const handleDeleteBean = (bean) => {
     setConfirmDialog({
-      title: `Hapus "${bean.name}"?`,
+      title: 'Hapus "' + bean.name + '"?',
       description: 'Data biji kopi ini akan dihapus permanen dari inventaris Anda.',
       onConfirm: () => {
         setBeans((prev) => prev.filter((b) => b.id !== bean.id));
@@ -3400,7 +3374,7 @@ export default function App() {
     });
     setGearModalOpen(false);
     setEditingGear(null);
-    showToast(`Peralatan "${gearData.name}" tersimpan.`);
+    showToast('Peralatan "' + gearData.name + '" tersimpan.');
   };
 
   const handleToggleFavoriteGear = (gearId) => {
@@ -3411,7 +3385,7 @@ export default function App() {
 
   const handleDeleteGear = (gear) => {
     setConfirmDialog({
-      title: `Hapus "${gear.name}"?`,
+      title: 'Hapus "' + gear.name + '"?',
       description: 'Alat ini akan dihapus dari daftar perlengkapan seduh Anda.',
       onConfirm: () => {
         setEquipment((prev) => prev.filter((g) => g.id !== gear.id));
@@ -3443,13 +3417,12 @@ export default function App() {
   const handleDuplicateRecipeToBrew = (recipe) => {
     setIncomingRecipeForBrew({
       ...recipe,
-      name: `${recipe.name} (Variasi)`,
+      name: recipe.name + ' (Variasi)',
     });
     setRoute('brew');
     showToast('Variasi resep dimuat ke kalkulator.');
   };
 
-  // Phase 5: Export Data Backup (JSON)
   const handleExportJSON = () => {
     const exportPayload = {
       exported_at: new Date().toISOString(),
@@ -3465,7 +3438,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `brew-logic-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = 'brew-logic-backup-' + new Date().toISOString().slice(0, 10) + '.json';
     a.click();
     URL.revokeObjectURL(url);
     showToast('Backup JSON berhasil diunduh.');
@@ -3489,17 +3462,15 @@ export default function App() {
     { id: 'ai', label: 'Brew Logic', icon: Sparkles },
   ];
 
+  const fontCssRules =
+    "@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap'); .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; } .font-sans { font-family: 'DM Sans', system-ui, -apple-system, sans-serif; }";
+
   return (
     <div className="min-h-screen bg-[#E8E0D0] text-[#122118] font-sans flex flex-col md:flex-row pb-24 md:pb-0">
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap');
-        .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
-        .font-sans { font-family: 'DM Sans', system-ui, -apple-system, sans-serif; }
-      `}</style>
+      <style>{fontCssRules}</style>
 
       {showSplash && <V60SplashOverlay onComplete={() => setShowSplash(false)} />}
 
-      {/* Post-Timer Tasting Note Prompt Modal */}
       {justFinishedSession && (
         <TastingNoteModal
           session={justFinishedSession}
@@ -3593,7 +3564,7 @@ export default function App() {
                   </p>
                   <p className="text-2xl font-bold text-[#122118] tabular-nums mt-0.5">
                     {selectedBeanDetail.remaining_g !== null
-                      ? `${selectedBeanDetail.remaining_g}g`
+                      ? selectedBeanDetail.remaining_g + 'g'
                       : 'Tidak dicatat'}
                     {selectedBeanDetail.bag_size_g && (
                       <span className="text-xs font-medium text-[#4A463F]">
@@ -3718,7 +3689,7 @@ export default function App() {
         </div>
       )}
 
-      {/* DESKTOP COMPACT SIDEBAR WITH CUSTOM BRAND LOGO */}
+      {/* DESKTOP SIDEBAR */}
       <aside className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 bg-[#122118] text-[#F6F2E9] border-r border-[#243B2E] z-30">
         <div className="p-6 flex items-center justify-between border-b border-[#243B2E]">
           <div className="flex items-center gap-3">
@@ -3740,11 +3711,12 @@ export default function App() {
               <button
                 key={item.id}
                 onClick={() => setRoute(item.id)}
-                className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-[12px] text-sm font-semibold transition-colors ${
-                  active
+                className={
+                  'w-full flex items-center gap-3 px-3.5 py-3 rounded-[12px] text-sm font-semibold transition-colors ' +
+                  (active
                     ? 'bg-[#C69B62] text-[#102018] font-bold shadow-sm'
-                    : 'text-[#D6DFD1] hover:bg-white/10 hover:text-[#FFFFFF]'
-                }`}
+                    : 'text-[#D6DFD1] hover:bg-white/10 hover:text-[#FFFFFF]')
+                }
               >
                 <Icon className="w-4 h-4 shrink-0" />
                 <span>{item.label}</span>
@@ -3769,11 +3741,12 @@ export default function App() {
           </div>
           <button
             onClick={() => setRoute('settings')}
-            className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-[10px] text-xs font-semibold transition-colors ${
-              route === 'settings'
+            className={
+              'w-full flex items-center gap-3 px-3.5 py-2.5 rounded-[10px] text-xs font-semibold transition-colors ' +
+              (route === 'settings'
                 ? 'bg-white/15 text-[#FFFFFF]'
-                : 'text-[#C8D4C2] hover:text-[#FFFFFF]'
-            }`}
+                : 'text-[#C8D4C2] hover:text-[#FFFFFF]')
+            }
           >
             <Settings className="w-4 h-4" />
             <span>Settings, Logo & Export</span>
@@ -3788,7 +3761,7 @@ export default function App() {
         </div>
       </aside>
 
-      {/* MOBILE TOP BAR WITH CUSTOM BRAND LOGO */}
+      {/* MOBILE TOP BAR */}
       <header className="md:hidden bg-[#FFFFFF] border-b border-[#C8BFA8] px-4 py-3.5 flex items-center justify-between sticky top-0 z-30 shadow-xs">
         <div className="flex items-center gap-2.5">
           <BrewLogicLogo size={34} />
@@ -3809,7 +3782,6 @@ export default function App() {
       {/* MAIN CONTENT VIEWPORT */}
       <main className="flex-1 md:pl-64">
         <div className="max-w-5xl mx-auto px-4 sm:px-8 py-6 sm:py-8">
-          {/* ROUTE 1: HOME */}
           {route === 'home' && (
             <div className="space-y-8">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -3955,7 +3927,7 @@ export default function App() {
                                 </h3>
                               </div>
                               <Badge tone={isLow ? 'error' : 'sage'}>
-                                {bean.remaining_g !== null ? `${bean.remaining_g}g sisa` : 'Aktif'}
+                                {bean.remaining_g !== null ? bean.remaining_g + 'g sisa' : 'Aktif'}
                               </Badge>
                             </div>
 
@@ -4014,7 +3986,6 @@ export default function App() {
             </div>
           )}
 
-          {/* ROUTE 2: BEAN INVENTORY */}
           {route === 'beans' && (
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -4093,6 +4064,14 @@ export default function App() {
                       bean.status === 'active' &&
                       bean.remaining_g !== null &&
                       bean.remaining_g <= 40;
+                    const badgeTone =
+                      bean.status === 'finished' ? 'neutral' : isLow ? 'error' : 'sage';
+                    const badgeText =
+                      bean.status === 'finished'
+                        ? 'Habis'
+                        : bean.remaining_g !== null
+                        ? bean.remaining_g + 'g'
+                        : 'Aktif';
                     return (
                       <Card
                         key={bean.id}
@@ -4109,26 +4088,12 @@ export default function App() {
                                 {bean.name}
                               </h3>
                             </div>
-                            <Badge
-                              tone={
-                                bean.status === 'finished'
-                                  ? 'neutral'
-                                  : isLow
-                                  ? 'error'
-                                  : 'sage'
-                              }
-                            >
-                              {bean.status === 'finished'
-                                ? 'Habis'
-                                : bean.remaining_g !== null
-                                ? `${bean.remaining_g}g`
-                                : 'Aktif'}
-                            </Badge>
+                            <Badge tone={badgeTone}>{badgeText}</Badge>
                           </div>
 
                           <p className="text-xs font-medium text-[#4A463F]">
                             {bean.origin_country || 'Origin tidak dicatat'}
-                            {bean.process ? ` • ${bean.process}` : ''} •{' '}
+                            {bean.process ? ' • ' + bean.process : ''} •{' '}
                             {ROAST_LEVELS.find((r) => r.value === bean.roast_level)?.label}
                           </p>
 
@@ -4162,7 +4127,6 @@ export default function App() {
             </div>
           )}
 
-          {/* ROUTE 3: EQUIPMENT INVENTORY */}
           {route === 'equipment' && (
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -4190,11 +4154,12 @@ export default function App() {
                   <button
                     key={cat.value}
                     onClick={() => setGearCategoryFilter(cat.value)}
-                    className={`px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap border transition-colors ${
-                      gearCategoryFilter === cat.value
+                    className={
+                      'px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap border transition-colors ' +
+                      (gearCategoryFilter === cat.value
                         ? 'bg-[#122118] text-[#FFFFFF] border-[#122118]'
-                        : 'bg-[#FFFFFF] text-[#3D2B21] border-[#B5AB92] hover:border-[#122118]'
-                    }`}
+                        : 'bg-[#FFFFFF] text-[#3D2B21] border-[#B5AB92] hover:border-[#122118]')
+                    }
                   >
                     {cat.label}
                   </button>
@@ -4237,11 +4202,12 @@ export default function App() {
                             className="p-2 rounded-lg hover:bg-[#EFE9DC]"
                           >
                             <Star
-                              className={`w-5 h-5 ${
-                                gear.is_favorite
+                              className={
+                                'w-5 h-5 ' +
+                                (gear.is_favorite
                                   ? 'fill-[#C69B62] text-[#C69B62]'
-                                  : 'text-[#6E6A61]'
-                              }`}
+                                  : 'text-[#6E6A61]')
+                              }
                             />
                           </button>
                         </div>
@@ -4290,7 +4256,6 @@ export default function App() {
             </div>
           )}
 
-          {/* ROUTE 4: BREW CALCULATOR & GUIDED TIMER (PHASE 2) */}
           {route === 'brew' && (
             <BrewWorkspace
               beans={beans}
@@ -4306,7 +4271,6 @@ export default function App() {
             />
           )}
 
-          {/* ROUTE 5: TASTING JOURNAL & COMPARISON (PHASE 3) */}
           {route === 'journal' && (
             <JournalWorkspace
               sessions={brewSessions}
@@ -4317,7 +4281,6 @@ export default function App() {
             />
           )}
 
-          {/* ROUTE 6: BREW LOGIC AI ASSISTANT (PHASE 4) */}
           {route === 'ai' && (
             <BrewLogicAIWorkspace
               beans={beans}
@@ -4332,7 +4295,6 @@ export default function App() {
             />
           )}
 
-          {/* ROUTE 7: SETTINGS, BRAND LOGO & EXPORT (PHASE 5) */}
           {route === 'settings' && (
             <div className="space-y-6">
               <div>
@@ -4344,7 +4306,6 @@ export default function App() {
                 </h1>
               </div>
 
-              {/* Brand Logo Showcase & Export */}
               <Card className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                 <div className="flex items-center gap-4">
                   <BrewLogicLogo size={64} className="shadow-md" />
@@ -4366,7 +4327,6 @@ export default function App() {
                 </Button>
               </Card>
 
-              {/* Data Backup & Export */}
               <Card className="space-y-3">
                 <h3 className="font-serif text-xl font-bold text-[#122118]">
                   Backup & Export Data (JSON)
@@ -4382,7 +4342,6 @@ export default function App() {
                 </div>
               </Card>
 
-              {/* Demo & Reset Controls */}
               <Card className="space-y-4">
                 <h3 className="font-serif text-xl font-bold text-[#122118]">
                   Simulasi Onboarding & Reset Data Lokal
@@ -4458,9 +4417,10 @@ export default function App() {
             <button
               key={item.id}
               onClick={() => setRoute(item.id)}
-              className={`flex flex-col items-center py-1 px-2 rounded-lg transition-colors ${
-                active ? 'text-[#122118] font-bold' : 'text-[#4A463F]'
-              }`}
+              className={
+                'flex flex-col items-center py-1 px-2 rounded-lg transition-colors ' +
+                (active ? 'text-[#122118] font-bold' : 'text-[#4A463F]')
+              }
             >
               <Icon className="w-5 h-5 mb-0.5" />
               <span className="text-[11px]">{item.label}</span>
@@ -4471,4 +4431,3 @@ export default function App() {
     </div>
   );
 }
-```
