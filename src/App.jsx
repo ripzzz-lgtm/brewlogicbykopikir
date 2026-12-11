@@ -1,3 +1,4 @@
+react
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   Coffee, Home, Package, BookOpen, Sparkles, Settings, Plus, Search,
