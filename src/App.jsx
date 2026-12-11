@@ -1,10 +1,11 @@
+```react
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   Coffee, Home, Package, BookOpen, Sparkles, Settings, Plus, Search,
   Edit3, Trash2, Star, Flame, X, ChevronRight, CheckCircle2,
-  AlertCircle, Wrench, Timer, Play, Pause, SkipForward, RotateCcw,
-  Check, Bookmark, Sliders, Globe, Copy, Download, ExternalLink,
-  GitCompare, Eye, Wifi, WifiOff, RefreshCw
+  AlertCircle, Wrench, Play, Pause, SkipForward, RotateCcw,
+  Check, Bookmark, Globe, Copy, Download, ExternalLink,
+  GitCompare, Wifi, WifiOff, RefreshCw
 } from 'lucide-react';
 
 const BRAND_LOGO_SVG_STRING = [
@@ -417,7 +418,7 @@ export default function App() {
 
   const showToast = (msg) => {
     setToastMessage(msg);
-    setTimeout(() => setToastMessage(''), 3000);
+    setTimeout(() => setToastMessage(''), 3200);
   };
 
   useEffect(() => {
@@ -445,8 +446,14 @@ export default function App() {
   const [recipes, setRecipes] = useState(() => readLS('brewlogic_recipes_v3', SEED_RECIPES));
   const [sessions, setSessions] = useState(() => readLS('brewlogic_sessions_v3', SEED_SESSIONS));
   const [apiKey, setApiKey] = useState(() => {
-    try { return localStorage.getItem('brewlogic_gemini_key') || ''; } catch { return ''; }
+    try {
+      const winKey = (typeof window !== 'undefined' && window.GEMINI_API_KEY && !String(window.GEMINI_API_KEY).startsWith('%VITE_')) ? window.GEMINI_API_KEY : '';
+      return localStorage.getItem('brewlogic_gemini_key') || winKey;
+    } catch {
+      return '';
+    }
   });
+  const activeApiKey = (apiKey || '').trim();
 
   useEffect(() => { try { localStorage.setItem('brewlogic_beans_v3', JSON.stringify(beans)); } catch {} }, [beans]);
   useEffect(() => { try { localStorage.setItem('brewlogic_gear_v3', JSON.stringify(gear)); } catch {} }, [gear]);
@@ -457,7 +464,6 @@ export default function App() {
   const [beanSearch, setBeanSearch] = useState('');
   const [beanStatusFilter, setBeanStatusFilter] = useState('active');
   const [beanRoastFilter, setBeanRoastFilter] = useState('all');
-  const [selectedBeanDetail, setSelectedBeanDetail] = useState(null);
   const [beanModalOpen, setBeanModalOpen] = useState(false);
   const [editingBean, setEditingBean] = useState(null);
   const [beanForm, setBeanForm] = useState({
@@ -478,8 +484,8 @@ export default function App() {
   // Calculator & Guided Timer States
   const [selectedMethod, setSelectedMethod] = useState('v60');
   const [selectedBeanId, setSelectedBeanId] = useState('bean-1');
-  const [selectedBrewerId, setSelectedBrewerId] = useState('gear-1');
-  const [selectedGrinderId, setSelectedGrinderId] = useState('gear-2');
+  const [selectedBrewerId] = useState('gear-1');
+  const [selectedGrinderId] = useState('gear-2');
   const [recipeName, setRecipeName] = useState('V60 Floral Clarity');
   const [doseG, setDoseG] = useState(15);
   const [ratio, setRatio] = useState(15);
@@ -654,51 +660,97 @@ export default function App() {
   const [aiResult, setAiResult] = useState(null);
   const [aiError, setAiError] = useState('');
 
-  const handleAskBrewLogicAI = async (e) => {
-    e.preventDefault();
-    if (!apiKey.trim()) {
-      setAiError('API Key Gemini belum diisi. Ketuk tombol "Isi API Key di Settings" di bawah.');
-      return;
-    }
-    setAiLoading(true);
-    setAiError('');
+  const buildContextPromptText = () => {
     const selectedBean = beans.find((b) => b.id === aiBeanId);
     const beanContext = selectedBean
-      ? 'Biji Kopi: ' + selectedBean.name + ' | Roaster: ' + selectedBean.roaster + ' | Origin: ' + (selectedBean.origin_country || 'Tidak diketahui') + ' | Proses: ' + (selectedBean.process || 'Tidak diketahui') + ' | Roast: ' + selectedBean.roast_level + ' | Notes Roaster: ' + (selectedBean.roaster_tasting_notes || '-')
+      ? 'Biji Kopi: ' + selectedBean.name + ' (' + selectedBean.roaster + ') | Origin: ' + (selectedBean.origin_country || '-') + ' | Proses: ' + (selectedBean.process || '-') + ' | Roast: ' + selectedBean.roast_level + ' | Notes Roaster: ' + (selectedBean.roaster_tasting_notes || '-')
       : 'Biji Kopi: Belum dipilih.';
     const gearContext = gear.length > 0
       ? 'Peralatan: ' + gear.map((g) => g.name + ' (' + g.category + ')').join(', ')
       : 'Peralatan: Standar manual brew.';
+    const methodLabel = BREW_METHODS.find((m) => m.value === aiMethod)?.label || aiMethod;
+    return [
+      'Halo Brew Logic! Tolong buatkan rekomendasi resep kopi terstruktur (dose, water/yield, ratio, suhu, gilingan, dan tahapan waktu tuang) berdasarkan konteks saya:',
+      '- ' + beanContext,
+      '- ' + gearContext,
+      '- Metode Seduh: ' + methodLabel,
+      '- Target / Pertanyaan: ' + aiQuestion
+    ].join('\n');
+  };
 
+  const handleCopyPromptForGemini = () => {
+    const promptText = buildContextPromptText();
+    try {
+      navigator.clipboard.writeText(promptText);
+      showToast('Konteks biji & alat tersalin! Tinggal paste ke chat Gemini.');
+    } catch {
+      showToast('Gagal menyalin otomatis, coba salin manual.');
+    }
+  };
+
+  const handleAskBrewLogicAI = async (e) => {
+    e.preventDefault();
+    const cleanedKey = activeApiKey;
+    if (!cleanedKey) {
+      setAiError('API Key belum diisi. Silakan tempel API Key di kotak di atas atau di menu Settings.');
+      return;
+    }
+    setAiLoading(true);
+    setAiError('');
+    const userPrompt = buildContextPromptText();
     const systemPrompt = 'Kamu adalah Brew Logic, asisten ahli kopi spesialti. Jawab HANYA dengan JSON valid tanpa markdown dengan struktur: {"summary":"...","method":"' + aiMethod + '","intended_profile":["..."],"reasoning":["..."],"recipe":{"name":"...","coffee_dose_g":15,"water_g":225,"ratio":15,"temperature_c":93,"grind_guidance":"...","stages":[{"name":"Bloom","duration_s":45,"target_water_g":45,"instruction":"..."}]},"adjustments":[{"symptom":"Terlalu asam","try":"...","reason":"..."}],"assumptions":["..."]}';
 
-    try {
-      const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=' + apiKey.trim(), {
+    const callGemini = async (enableSearch) => {
+      const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(cleanedKey);
+      const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: beanContext + '\n' + gearContext + '\nPertanyaan: ' + aiQuestion }] }],
+          contents: [{ parts: [{ text: userPrompt }] }],
           systemInstruction: { parts: [{ text: systemPrompt }] },
-          ...(useWebResearch ? { tools: [{ google_search: {} }] } : {})
+          ...(enableSearch ? { tools: [{ google_search: {} }] } : {})
         })
       });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const apiMsg = json?.error?.message || ('HTTP ' + res.status);
+        throw new Error(apiMsg);
+      }
+      return json;
+    };
 
-      if (!response.ok) throw new Error('API error: ' + response.status);
-      const data = await response.json();
+    try {
+      let data;
+      let usedSearch = useWebResearch;
+      try {
+        data = await callGemini(useWebResearch);
+      } catch (firstErr) {
+        const msg = String(firstErr?.message || '');
+        const isInvalidKey = msg.toLowerCase().includes('api key not valid') || msg.toLowerCase().includes('api_key_invalid');
+        if (isInvalidKey) throw firstErr;
+        if (useWebResearch) {
+          usedSearch = false;
+          data = await callGemini(false);
+        } else {
+          throw firstErr;
+        }
+      }
+
       const candidate = data?.candidates?.[0];
-      const rawText = candidate?.content?.parts?.[0]?.text || '';
-      const ticks = String.fromCharCode(96).repeat(3);
-      const cleanedJson = rawText.split(ticks + 'json').join('').split(ticks).join('').trim();
-      const parsed = JSON.parse(cleanedJson);
+      const rawText = candidate?.content?.parts?.map((p) => p.text || '').join('') || '';
+      const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+      if (!jsonMatch) throw new Error('Respons AI tidak berbentuk JSON valid.');
+      const parsed = JSON.parse(jsonMatch[0]);
 
       const attributions = candidate?.groundingMetadata?.groundingAttributions || [];
       const webSources = attributions
         .map((attr) => ({ title: attr.web?.title || 'Sumber Referensi Kopi', url: attr.web?.uri }))
         .filter((s) => s.url);
 
-      setAiResult({ ...parsed, sources: webSources, webSearched: useWebResearch });
-    } catch {
-      setAiError('Gagal memanggil Brew Logic AI. Pastikan API Key valid & terhubung ke internet, atau gunakan Kalkulator Manual.');
+      setAiResult({ ...parsed, sources: webSources, webSearched: usedSearch });
+    } catch (err) {
+      const errMsg = err?.message || 'Unknown error';
+      setAiError('Error dari Google: ' + errMsg + '. Pastikan API Key valid atau pakai tombol "Copy Konteks untuk Chat Gemini" (100% gratis tanpa API key).');
     } finally {
       setAiLoading(false);
     }
@@ -716,7 +768,6 @@ export default function App() {
   }, [beans, beanStatusFilter, beanRoastFilter, beanSearch]);
 
   const activeBeans = useMemo(() => beans.filter((b) => b.status === 'active'), [beans]);
-  const favoriteGear = useMemo(() => gear.filter((g) => g.is_favorite), [gear]);
   const filteredGear = useMemo(() => gearCategoryFilter === 'all' ? gear : gear.filter((g) => g.category === gearCategoryFilter), [gear, gearCategoryFilter]);
   const filteredSessions = useMemo(() => journalFilterBean === 'all' ? sessions : sessions.filter((s) => s.bean_id === journalFilterBean), [sessions, journalFilterBean]);
 
@@ -738,11 +789,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#E8E0D0] text-[#122118] font-sans pb-24 md:pb-8">
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap');
-        .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
-        .font-sans { font-family: 'DM Sans', system-ui, -apple-system, sans-serif; }
-      `}</style>
+      <style>{"@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap'); .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; } .font-sans { font-family: 'DM Sans', system-ui, -apple-system, sans-serif; }"}</style>
 
       {showSplash && <V60SplashOverlay onComplete={() => setShowSplash(false)} />}
 
@@ -1568,8 +1615,38 @@ export default function App() {
                     <Badge tone="caramel">Context-Aware AI + Live Web Research</Badge>
                   </div>
                   <h1 className="font-serif text-3xl font-bold">Brew Logic — AI Coffee Assistant</h1>
-                  <p className="text-sm font-medium text-[#4A463F]">Rekomendasi resep terstruktur berdasarkan koleksi biji kopi & alat Anda.</p>
+                  <p className="text-sm font-medium text-[#4A463F]">Tempel API Key pribadi atau salin konteks biji & alat Anda ke chat Gemini.</p>
                 </div>
+
+                {/* Inline API Key Activation Box */}
+                <Card className="p-4 bg-[#FFFBEB] border-2 border-[#C69B62] space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#3D2B21]">Gemini API Key</span>
+                    <Badge tone={activeApiKey ? 'success' : 'caramel'}>{activeApiKey ? 'Aktif' : 'Belum Diisi'}</Badge>
+                  </div>
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <input
+                      type="password"
+                      value={apiKey}
+                      onChange={(e) => setApiKey(e.target.value)}
+                      placeholder="Tempel API Key (AQ.... / AIzaSy...)"
+                      className="flex-1 px-3 py-2 rounded-[10px] bg-white border border-[#B5AB92] text-sm font-mono"
+                    />
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      icon={Check}
+                      onClick={() => {
+                        try {
+                          localStorage.setItem('brewlogic_gemini_key', apiKey.trim());
+                          showToast('API Key tersimpan!');
+                        } catch {}
+                      }}
+                    >
+                      Simpan
+                    </Button>
+                  </div>
+                </Card>
 
                 <Card>
                   <form onSubmit={handleAskBrewLogicAI} className="space-y-4">
@@ -1600,9 +1677,14 @@ export default function App() {
                         <Globe className="w-4 h-4 text-[#3D2B21]" />
                         Aktifkan Live Web Research & Sitasi Sumber
                       </label>
-                      <Button type="submit" variant="caramel" icon={Sparkles} disabled={aiLoading}>
-                        {aiLoading ? 'Meracik Rekomendasi...' : 'Tanya Brew Logic'}
-                      </Button>
+                      <div className="flex flex-wrap gap-2">
+                        <Button type="button" variant="secondary" icon={Copy} onClick={handleCopyPromptForGemini}>
+                          Copy Konteks ke Chat
+                        </Button>
+                        <Button type="submit" variant="caramel" icon={Sparkles} disabled={aiLoading}>
+                          {aiLoading ? 'Meracik...' : 'Generate Resep AI'}
+                        </Button>
+                      </div>
                     </div>
                   </form>
                 </Card>
@@ -1612,12 +1694,12 @@ export default function App() {
                     <div className="flex items-start gap-2.5">
                       <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
                       <div>
-                        <p className="font-bold text-sm">Pemberitahuan AI</p>
+                        <p className="font-bold text-sm">Info Koneksi API</p>
                         <p className="text-xs mt-0.5">{aiError}</p>
                       </div>
                     </div>
                     <div className="flex flex-wrap gap-2">
-                      <Button variant="primary" size="sm" onClick={() => setActiveRoute('settings')}>Isi API Key di Settings →</Button>
+                      <Button variant="primary" size="sm" icon={Copy} onClick={handleCopyPromptForGemini}>Copy Konteks untuk Chat Gemini</Button>
                       <Button variant="secondary" size="sm" onClick={() => setActiveRoute('brew')}>Kalkulator Manual</Button>
                     </div>
                   </Card>
@@ -1687,23 +1769,23 @@ export default function App() {
               <div className="space-y-6">
                 <div>
                   <h1 className="font-serif text-3xl font-bold">Settings, API Key & Export</h1>
-                  <p className="text-sm font-medium text-[#4A463F]">Aktifkan kunci AI pribadi Anda, salin logo SVG, atau unduh backup data.</p>
+                  <p className="text-sm font-medium text-[#4A463F]">Aktifkan kunci AI pribadi, salin logo SVG, atau unduh backup data.</p>
                 </div>
 
                 <Card className="space-y-4 border-2 border-[#C69B62]">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h2 className="font-serif text-xl font-bold">Aktivasi Brew Logic AI (Gemini API Key)</h2>
-                      <p className="text-xs text-[#4A463F] mt-0.5">Kunci disimpan lokal hanya di browser perangkat Anda dan tidak pernah diunggah ke GitHub.</p>
+                      <h2 className="font-serif text-xl font-bold">Aktivasi Gemini API Key</h2>
+                      <p className="text-xs text-[#4A463F] mt-0.5">Kunci tersimpan aman secara lokal hanya di browser perangkat Anda.</p>
                     </div>
-                    <Badge tone={apiKey ? 'success' : 'caramel'}>{apiKey ? 'Key Aktif' : 'Belum Diisi'}</Badge>
+                    <Badge tone={activeApiKey ? 'success' : 'caramel'}>{activeApiKey ? 'Key Aktif' : 'Belum Diisi'}</Badge>
                   </div>
                   <div className="flex flex-col sm:flex-row gap-2">
                     <input
                       type="password"
                       value={apiKey}
                       onChange={(e) => setApiKey(e.target.value)}
-                      placeholder="Tempel Gemini API Key (AIzaSy...) di sini"
+                      placeholder="Tempel API Key (AQ.... / AIzaSy...)"
                       className="flex-1 px-3.5 py-2.5 rounded-[12px] bg-[#F4EFE4] border border-[#B5AB92] text-sm font-mono"
                     />
                     <Button
@@ -1791,3 +1873,4 @@ export default function App() {
     </div>
   );
 }
+```
