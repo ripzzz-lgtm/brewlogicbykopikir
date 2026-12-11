@@ -700,7 +700,7 @@ export default function App() {
     const systemPrompt = 'Kamu adalah Brew Logic, asisten ahli kopi spesialti. Jawab HANYA dengan JSON valid tanpa markdown dengan struktur: {"summary":"...","method":"' + aiMethod + '","intended_profile":["..."],"reasoning":["..."],"recipe":{"name":"...","coffee_dose_g":15,"water_g":225,"ratio":15,"temperature_c":93,"grind_guidance":"...","stages":[{"name":"Bloom","duration_s":45,"target_water_g":45,"instruction":"..."}]},"adjustments":[{"symptom":"Terlalu asam","try":"...","reason":"..."}],"assumptions":["..."]}';
 
     const callGemini = async (enableSearch) => {
-      const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + encodeURIComponent(cleanedKey);
+      const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key=' + encodeURIComponent(cleanedKey);
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
